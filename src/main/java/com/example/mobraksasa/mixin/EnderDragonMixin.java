@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 // geser posisi hitbox bagian naga sesuai ukurannya
 @Mixin(EnderDragon.class)
@@ -20,6 +21,12 @@ public abstract class EnderDragonMixin {
 
     @ModifyVariable(method = "tickPart", at = @At("HEAD"), ordinal = 2, argsOnly = true)
     private double mobraksasa$z(double v) { return v * ((EnderDragon) (Object) this).getScale(); }
+
+    // vanilla memaksa skala naga selalu 1, jadi kembalikan ke nilai aslinya
+    @Inject(method = "sanitizeScale", at = @At("HEAD"), cancellable = true)
+    private void mobraksasa$allowScale(float scale, CallbackInfoReturnable<Float> cir) {
+        cir.setReturnValue(scale);
+    }
 
     @Unique private float mobraksasa$last = 1F;
 
