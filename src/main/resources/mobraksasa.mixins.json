@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "com.example.mobraksasa.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["LivingEntityMixin", "EnderDragonMixin", "EnderDragonPartMixin"],
+  "client": ["DragonRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

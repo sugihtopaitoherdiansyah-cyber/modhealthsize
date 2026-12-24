@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "mobraksasa",
+  "version": "2.0.0",
+  "name": "Mob Raksasa",
+  "environment": "*",
+  "mixins": ["mobraksasa.mixins.json"],
+  "depends": { "minecraft": "1.21.1", "java": ">=21", "fabricloader": ">=0.15" }
+}
